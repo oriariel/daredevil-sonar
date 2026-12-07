@@ -1,0 +1,7 @@
+.git
+sessions
+data
+android
+**/__pycache__
+*.onnx
+*.pt

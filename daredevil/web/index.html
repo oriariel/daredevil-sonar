@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daredevil Sonar - live acoustic-inertial perception</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">DAREDEVIL <span>acoustic-inertial sonar</span></div>
+  <div id="testBadge" class="badge hidden">TEST 1</div>
+  <div class="pills" id="pills"></div>
+</header>
+
+<main>
+  <section class="panel p3d">
+    <div class="ptitle">3D sonar &amp; geometry <span class="hint">drag: orbit · wheel: zoom · M: reset map · 1/2/3: test label</span></div>
+    <div id="view3d"><div id="view3dMsg" class="msg">loading 3D…</div></div>
+    <div class="legend3d">
+      <span><i class="sw s1"></i>left wall</span><span><i class="sw s2"></i>right wall</span>
+      <span><i class="sw s3"></i>frontal obstacle</span><span><i class="sw crit"></i>alert</span>
+      <span><i class="dot"></i>echo detections</span>
+    </div>
+  </section>
+
+  <section class="panel readouts">
+    <div id="alert" class="alert hidden" role="alert"><span class="icon">&#9888;</span><span id="alertText">OBSTACLE</span></div>
+    <div class="tiles">
+      <div class="tile"><div class="tlabel"><i class="sw s1"></i>LEFT WALL</div><div class="tval" id="vLeft">--</div><div class="tsub" id="sLeft"></div></div>
+      <div class="tile front"><div class="tlabel"><i class="sw s3"></i>FRONT</div><div class="tval" id="vFront">--</div><div class="tsub" id="sFront"></div></div>
+      <div class="tile"><div class="tlabel"><i class="sw s2"></i>RIGHT WALL</div><div class="tval" id="vRight">--</div><div class="tsub" id="sRight"></div></div>
+    </div>
+    <div class="kv">
+      <div><span>corridor width</span><b id="vWidth">--</b></div>
+      <div><span>walking speed</span><b id="vSpeed">--</b></div>
+      <div><span>time to contact</span><b id="vTtc">--</b></div>
+      <div><span>estimator</span><b id="vMode">--</b></div>
+    </div>
+    <div class="ptitle small">wall map (dead-reckoned, top view)</div>
+    <canvas id="map"></canvas>
+  </section>
+
+  <section class="panel">
+    <div class="ptitle">A-scan: echo strength vs range <span class="hint">dashed = fused distances, grey = learned clutter</span></div>
+    <div class="legend"><span><i class="sw s1"></i>left-end mic</span><span><i class="sw s2"></i>right-end mic</span><span><i class="pk"></i>CFAR peaks</span></div>
+    <div class="cwrap"><canvas id="ascan"></canvas><div class="tip hidden" id="ascanTip"></div></div>
+  </section>
+
+  <section class="panel">
+    <div class="ptitle">B-scan: range vs time (last 10 s)
+      <span class="seg"><button data-b="abs" class="on">echo</button><button data-b="diff">motion</button></span></div>
+    <div class="legend"><span><i class="ramp"></i>echo dB above floor</span><span><i class="ln s1"></i>left</span><span><i class="ln s2"></i>right</span><span><i class="ln s3"></i>front</span></div>
+    <div class="cwrap"><canvas id="bscan"></canvas><div class="tip hidden" id="bscanTip"></div></div>
+  </section>
+
+  <section class="panel">
+    <div class="ptitle">Latency audit (median of last 250 frames)</div>
+    <div class="cwrap short"><canvas id="lat"></canvas><div class="tip hidden" id="latTip"></div></div>
+    <table class="lt" id="latTable"></table>
+  </section>
+
+  <section class="panel">
+    <div class="ptitle">Status &amp; events</div>
+    <ul id="warnings" class="warnings"></ul>
+    <ul id="events" class="events"></ul>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Offline auto-labelling + training (in addition to requirements.txt)
+-r requirements.txt
+torch>=2.2
+transformers>=4.45       # Depth Anything V2 metric checkpoints
+pillow>=10.0

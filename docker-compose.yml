@@ -1,0 +1,14 @@
+services:
+  server:
+    build: .
+    image: daredevil-sonar:latest
+    ports:
+      - "9100:9100/udp"
+      - "8080:8080/tcp"
+      - "9101:9101/tcp"
+    volumes:
+      - ./sessions:/app/sessions
+      - ./calibration:/app/calibration
+      - ./models:/app/models
+    # add e.g.  command: ["python", "-m", "daredevil", "serve", "--model", "models/s26/model.onnx"]
+    restart: unless-stopped

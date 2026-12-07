@@ -1,0 +1,8 @@
+# Test 1, home corridor, CENTRE lane: tape 58 cm from the left wall (centre of the 116 cm wide part).
+# MARK at the four cross lines: start (0), wide part begins (70 cm), wide part ends (130 cm), end (160 cm).
+corridor_width_m: 1.035
+trim_s: 0.1
+segments:
+  - {from_mark: 1, to_mark: 2, d_left: 0.58, d_right: 0.45}
+  - {from_mark: 2, to_mark: 3, d_left: 0.58, d_right: 0.58}
+  - {from_mark: 3, to_mark: 4, d_left: 0.58, d_right: 0.46}

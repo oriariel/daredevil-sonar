@@ -1,0 +1,1 @@
+package android.net.wifi; public class WifiManager { public static final int WIFI_MODE_FULL_LOW_LATENCY=4; public WifiLock createWifiLock(int m,String t){return null;} public class WifiLock { public void acquire(){} public void release(){} public boolean isHeld(){return false;} } }

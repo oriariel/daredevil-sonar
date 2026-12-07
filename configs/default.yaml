@@ -1,0 +1,98 @@
+# Daredevil sonar - default configuration (every key is documented in daredevil/config.py)
+# Device-specific values written by `daredevil calibrate ...` go to calibration/device.yaml and override these.
+audio:
+  sample_rate: 48000
+  channels: 2
+  frames_per_packet: 240
+chirp:
+  f0_hz: 18000.0
+  f1_hz: 21500.0
+  duration_s: 0.01
+  period_s: 0.04
+  taper: 0.25
+  pattern: updown
+  amplitude: 0.9
+  rx_window: hann
+geometry:
+  mic_baseline_m: 0.145
+  speaker_mic_offset_m: 0.012
+  emitters: auto
+  top_mic_channel: 0
+  phone_height_m: 1.25
+  ceiling_height_m: 2.6
+  temperature_c: 22.0
+dsp:
+  highpass_hz: 15000.0
+  highpass_order: 4
+  max_range_m: 4.0
+  range_bin_m: 0.025
+  pre_samples: 96
+  blind_range_m: 0.1
+  near_zone_m: 0.1
+  clean_iterations: 4
+  background_tau_s: 1.5
+  sync_search_samples: 32
+  sync_acquire_db: 24.0
+  sync_min_peak_db: 12.0
+  sync_pll_gain: 0.25
+  sync_pll_rate_gain: 0.02
+  sync_max_misses: 6
+  floor_percentile: 30.0
+  db_ceiling: 60.0
+  diff_ceiling_db: 30.0
+  max_missing_fraction: 0.05
+classical:
+  cfar_guard_bins: 2
+  cfar_train_bins: 10
+  cfar_threshold_db: 6.0
+  min_peak_db: 12.0
+  max_peaks: 10
+  lateral_sigma_m: 0.018
+  min_range_m: 0.15
+  side_max_range_m: 3.0
+  front_max_range_m: 3.8
+  crosstalk_tol_m: 0.05
+imu:
+  gravity: 9.80665
+  gravity_gain: 0.02
+  step_min_interval_s: 0.3
+  step_threshold: 0.6
+  weinberg_k: 0.4
+  stationary_timeout_s: 1.3
+  speed_tau_s: 0.6
+  landscape_min_ratio: 0.7
+fusion:
+  q_y: 0.2
+  q_w: 0.03
+  q_psi: 0.15
+  meas_sigma_floor_m: 0.025
+  gate_chi2: 9.0
+  reinit_after: 6
+  turn_reset_rad: 0.8
+  front_q_w: 0.5
+  front_w_decay: 0.9
+  front_gate_m: 0.25
+  front_confirm_m: 2
+  front_confirm_n: 3
+  front_max_miss: 5
+  front_alert_m: 1.2
+  ttc_alert_s: 1.5
+  clutter_tol_m: 0.08
+  clutter_learn_speed: 0.35
+  clutter_decay_s: 20.0
+neural:
+  model_path: ''
+  history: 8
+  mode: auto
+  presence_threshold: 0.5
+  local_window_bins: 6
+server:
+  host: 0.0.0.0
+  udp_port: 9100
+  http_port: 8080
+  frames_port: 9101
+  record: true
+  sessions_dir: sessions
+  calibration_path: calibration/device.npz
+  udp_rcvbuf_bytes: 4194304
+  ws_max_buffer_bytes: 524288

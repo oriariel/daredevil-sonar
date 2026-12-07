@@ -1,0 +1,1 @@
+package android.view; public class View { public interface OnClickListener { void onClick(View v); } public void setOnClickListener(OnClickListener l){} public void setPadding(int a,int b,int c,int d){} public boolean isEnabled(){return true;} public void setEnabled(boolean e){} public void setBackgroundColor(int c){} }

@@ -1,0 +1,1 @@
+package android.widget; public class Spinner extends AdapterView<SpinnerAdapter> { public Spinner(android.content.Context c){} public SpinnerAdapter getAdapter(){return null;} public void setAdapter(SpinnerAdapter a){} }

@@ -1,0 +1,1 @@
+package android.media; public class MediaRecorder { public static final class AudioSource { public static final int MIC=1; public static final int CAMCORDER=5; public static final int VOICE_RECOGNITION=6; public static final int UNPROCESSED=9; } }

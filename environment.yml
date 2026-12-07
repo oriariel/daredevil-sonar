@@ -1,0 +1,17 @@
+# conda env create -f environment.yml && conda activate daredevil
+name: daredevil
+channels: [conda-forge, defaults]
+dependencies:
+  - python=3.11
+  - numpy>=1.26
+  - scipy>=1.11
+  - pyyaml>=6.0
+  - matplotlib>=3.8
+  - pytest>=8.0
+  - pip
+  - pip:
+      - onnxruntime>=1.17
+      # training extras (comment out on the inference-only PC):
+      - torch>=2.2
+      - transformers>=4.45
+      - pillow>=10.0

@@ -1,0 +1,6 @@
+# Live compute server + evaluation tools (Python 3.10-3.12)
+numpy>=1.26
+scipy>=1.11
+pyyaml>=6.0
+onnxruntime>=1.17        # neural inference (CPU; use onnxruntime-gpu for CUDA)
+matplotlib>=3.8          # evaluation plots only

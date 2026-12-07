@@ -1,0 +1,1 @@
+package android.widget; public class LinearLayout extends android.view.ViewGroup { public static final int VERTICAL=1; public LinearLayout(android.content.Context c){} public int getOrientation(){return 0;} public void setOrientation(int o){} }

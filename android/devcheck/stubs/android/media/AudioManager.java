@@ -1,0 +1,1 @@
+package android.media; public class AudioManager { public static final String PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED="p"; public static final int STREAM_MUSIC=3; public String getProperty(String k){return null;} public void setStreamVolume(int s,int i,int f){} public int getStreamMaxVolume(int s){return 15;} }

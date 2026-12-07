@@ -1,0 +1,1 @@
+package org.json; public class JSONObject { public JSONObject put(String k, Object v){return this;} public JSONObject put(String k, int v){return this;} public JSONObject put(String k, long v){return this;} public JSONObject put(String k, double v){return this;} public JSONObject put(String k, boolean v){return this;} public String toString(){return "";} }

@@ -1,0 +1,10 @@
+# Test 1, home corridor (measured 29 Nov 2026), LEFT lane: phone centre over the tape 40 cm from the left wall.
+# The left wall is straight; the right wall is 13 cm further out between 70 and 130 cm after the start line.
+# MARK (Volume-Up) at the four cross lines: 1 start (0 cm), 2 wide part begins (70 cm),
+# 3 wide part ends (130 cm), 4 end line (160 cm).  Widths: 103 cm start, 116 cm middle, 104 cm end.
+corridor_width_m: 1.035
+trim_s: 0.1
+segments:
+  - {from_mark: 1, to_mark: 2, d_left: 0.40, d_right: 0.63}
+  - {from_mark: 2, to_mark: 3, d_left: 0.40, d_right: 0.76}
+  - {from_mark: 3, to_mark: 4, d_left: 0.40, d_right: 0.64}

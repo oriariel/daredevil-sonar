@@ -1,0 +1,1 @@
+package android.hardware; public abstract class SensorManager { public Sensor getDefaultSensor(int t){return null;} public boolean registerListener(SensorEventListener l, Sensor s, int us, android.os.Handler h){return true;} public void unregisterListener(SensorEventListener l){} }

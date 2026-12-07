@@ -1,0 +1,9 @@
+# Test 1, home corridor (measured 29 Nov 2026), RIGHT lane: the tape follows the right wall at 40 cm,
+# including into the 13 cm wider part (confirmed by the user), so it is 63 / 76 / 64 cm from the left wall.
+# MARK at the four cross lines: start (0), wide part begins (70 cm), wide part ends (130 cm), end (160 cm).
+corridor_width_m: 1.035
+trim_s: 0.1
+segments:
+  - {from_mark: 1, to_mark: 2, d_left: 0.63, d_right: 0.40}
+  - {from_mark: 2, to_mark: 3, d_left: 0.76, d_right: 0.40}
+  - {from_mark: 3, to_mark: 4, d_left: 0.64, d_right: 0.40}
